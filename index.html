@@ -57,10 +57,11 @@ select,.btn{padding:12px 14px;border:none;border-radius:10px;background:#fff;col
 .supplier{font-size:11px;color:var(--ink2);text-align:right;max-width:120px}
 .card a.link{color:var(--accent);text-decoration:none;font-weight:600;font-size:12px}
 .card a.link:hover{text-decoration:underline}
-.more{display:block;margin:30px auto;padding:13px 30px;background:var(--accent);color:#fff;
+.c-desc{font-size:11.5px;line-height:1.35;color:var(--ink2);margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{grid-column:1/-1;display:block;margin:30px auto;padding:13px 30px;background:var(--accent);color:#fff;
   border:none;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer}
 .more:hover{background:var(--accent2)}
-.empty{text-align:center;padding:70px 20px;color:var(--ink2)}
+.empty{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--ink2)}
 .empty .big{font-size:42px;opacity:.25;margin-bottom:10px}
 .loading{text-align:center;padding:90px 20px;color:var(--ink2);font-size:15px}
 .spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--accent);
@@ -96,7 +97,7 @@ footer{text-align:center;padding:24px;color:var(--ink2);font-size:12px;border-to
 <div class="wrap">
   <div class="cats" id="cats"></div>
   <div class="meta"><div id="count">Loading…</div><div id="active-filters"></div></div>
-  <div id="results"></div>
+  <div id="results" class="grid"></div>
   <div id="loading" class="loading"><div class="spin"></div>Loading supplier catalog…</div>
 </div>
 
@@ -229,6 +230,7 @@ function card(p){
     ${p.brand?`<div class="c-brand">${esc(p.brand)}</div>`:''}
     <div class="c-name">${esc(p.name)}</div>
     ${pillHtml?`<div class="c-meta">${pillHtml}</div>`:''}
+    ${p.desc?`<div class="c-desc" title="${esc(p.desc)}">${esc(p.desc)}</div>`:''}
     <div class="c-foot">${priceHtml}
       <div style="text-align:right"><div class="supplier">${esc(p.supplier)}</div>${link}</div>
     </div></div>`;
