@@ -1,6 +1,6 @@
 # BroBasket Supplier Catalog — Internal Sourcing Tool
 
-A searchable database of 33,370 products across all 6 distributors (beer, wine, spirits, RTDs, non-alc).
+A searchable database of 34,229 products across all 7 distributors (beer, wine, spirits, RTDs, non-alc).
 
 ## Files
 - `index.html` — the app
@@ -29,6 +29,7 @@ Re-scrape into the same Excel format and send it back — I'll regenerate `data.
 - SipMarket (Allied) — 4,847
 - Skurnik (Wine) — 2,655
 - Sunset Distributing — 2,609 (2,268 from the Nov–Dec 2026 price book PDF + 341 older-list rows for 48 brands not in that book, flagged in the card note)
+- JVS Imports — 859 (Dec 2026 price book; imported spirits, wine, beer — Georgia, Mexico, Poland, Scotland, Eastern Europe and more)
 - Pacific Beverage — 832
 
 ## Notes
@@ -44,3 +45,13 @@ python3 -I tools/parse_sunset.py raw.txt sunset.json
 python3 -I tools/merge_sunset.py data.json sunset.json
 ```
 The parser has a few hand fixes for PDF column-order scrambles (Faygo, Recover 180 Tropical Ice, Neft wrapped price). Check its row count against the number of price lines in `raw.txt`.
+
+## Refreshing JVS Imports from a new price book PDF
+The book is a SevenFifty/Provi export (rep: Gerrit Carls). Product pages run from page 3 up to the page before "Index".
+```
+pdftotext -raw -f 1 -l 2 portfolio.pdf toc.txt          # table of contents -> country/region names
+pdftotext -layout -f 3 -l 73 portfolio.pdf body.txt     # set -l to the last product page (before Index)
+python3 -I tools/parse_jvs.py toc.txt body.txt jvs.json
+python3 -I tools/merge_jvs.py data.json jvs.json
+```
+Price = Frontline (per bottle/can); case price = "One case". Volume discounts (e.g. "$142.00/4") and critic scores are in the card note. Rows marked "-" for one case are sold only at the discount tier shown in the note. Check the parser's row count against `grep -cE '(\$[0-9,]+\.[0-9]{2}|\s-)\s+(\$[0-9,]+\.[0-9]{2}|-)' body.txt`. ABV comes from the short-code column and is blank for ~40% of rows (mostly wine) where the book doesn't print it.
